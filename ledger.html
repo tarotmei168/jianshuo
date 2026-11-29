@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@900&family=Space+Grotesk:wght@500;700&display=swap">
-<style>
+<style>.wip{margin-top:6px;color:#A3A8B0;font-size:.82em;letter-spacing:.05em}
 /* Layout: 照「建碩記帳 Excel」——金色分頁＝自己填（基本資料設定／收付登記／人事主檔），藍色分頁＝自動算（老闆看帳）。
    背景與首頁一致：白色區塊有金幣往上，深藍區塊有流動金線。單一淺色樣貌。 */
 :root{
@@ -207,6 +207,10 @@ footer .ft-i b{color:#EDE6D6}
 
 
 .book.solo{grid-template-columns:minmax(0,1fr);max-width:920px;margin-top:16px}.bk-lede{color:var(--ink-2);font-size:16.5px;margin:10px 0 0;max-width:44em}
+
+/* 2026/11/27 示範版改 Google 四色，與 Excel 一致 */
+:root{--cell:#E8F0FE;--cell-line:#C6DAFC;--tab-gold:#4285F4;--calc:#F1F3F4;--calc-line:#DADCE0}
+.tab.blue{border-top-color:#34A853!important;background:#E6F4EA}
 </style>
 <style>/* 各種手機／平板防跑版（11/13） */
 :root{color-scheme:only light}
@@ -312,7 +316,7 @@ if(location.hash){const id=decodeURIComponent(location.hash.slice(1));setTimeout
     <div class="wrap">
       <div class="eyebrow">建碩記帳 Excel</div>
       <h1>「建碩記帳 Excel」<br><em>會打字，就會記帳</em></h1>
-      <p class="lede">這是 Excel 的網頁示範版，分頁和顏色跟實際檔案一樣：<b>金色分頁自己填、藍色分頁自動算</b>。看到 <span class="dd-mark">▼</span> 的格子都是下拉選單，選項來自「基本資料設定」，設好一次，之後記帳只要點選。</p>
+      <p class="lede">這是 Excel 的網頁示範版，分頁和顏色跟實際檔案一樣：<b>藍色分頁自己填、綠色分頁自動算（看帳）</b>。看到 <span class="dd-mark">▼</span> 的格子都是下拉選單，選項來自「基本資料設定」，設好一次，之後記帳只要點選。</p><p class="wip">（建置中）</p>
       <div class="steps3" aria-label="使用順序">
         <span><b>1</b>基本資料設定：客戶、廠商、分類設一次</span>
         <span><b>2</b>收付登記：每筆錢一列，大多用 ▼ 點選</span>
@@ -405,6 +409,42 @@ if(location.hash){const id=decodeURIComponent(location.hash.slice(1));setTimeout
   .nm-drawer.open{transform:none}
 }
 @media (prefers-reduced-motion:reduce){.nmap .nm-node,.nm-drawer,.nmap svg.nm-edges path{transition:none}}
+
+/* 2026/11/27 Google 四色（與 Excel 頁籤一致）：藍＝自己填、綠＝看帳、黃＝列印；地圖米黃底與金色飄線不動 */
+.nmap{--nm-in:#4285F4;--nm-out:#34A853;--nm-prt:#FBBC05}
+.nmap .nm-legend i{border-radius:50%}
+.nmap .nm-chip{background:#E8F0FE;color:#1A73E8}
+.nmap .nm-node.out .nm-chip{background:#E6F4EA;color:#188038}
+.nmap .nm-node.prt{border-top-color:var(--nm-prt)} .nmap .nm-node.prt .nm-chip{background:#FEF7E0;color:#8a5a00}
+.nmap .nm-node.hub{background:#FFF8E1;color:#202124;border-color:#34A853;border-top-color:#34A853}
+.nmap .nm-node.hub .k{color:#5F6368} .nmap .nm-node.hub h3{color:#188038} .nmap .nm-node.hub p{color:#5F6368}
+.nmap .nm-node.hub .nm-chip{background:#34A853;color:#fff}
+.nmap .nm-node .ttl{display:flex;align-items:center;gap:8px}
+.nm-ico{flex:none;display:inline-grid;place-items:center;border-radius:50%;color:#fff;width:26px;height:26px}
+.nm-ico svg{width:60%;height:60%;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.nm-ico.in{background:#4285F4}.nm-ico.out,.nm-ico.hub{background:#34A853}.nm-ico.prt{background:#FBBC05;color:#202124}.nm-ico.js{background:#06C755}
+.nmap .nm-own{background:#E8F0FE;color:#1A73E8;border-color:#AECBFA}
+.nmap .nm-cap{background:#FFF8E1;color:#202124;border:1px solid #EADFB4}
+.nmap .nm-cap b{color:#1A73E8}
+.nmap .nm-prog{background:#EFE6C2} .nmap .nm-prog span{background:linear-gradient(90deg,#4285F4,#EA4335,#FBBC05,#34A853)}
+.nmap .nm-btn.ghost{color:#202124;border-color:#D8CFA8}
+/* 右側說明：淡黃底＋彩色字 */
+.nm-drawer{background:#FFF8E1;color:#202124;border-left:4px solid var(--k,#4285F4)}
+.nm-drawer[data-k="in"]{--k:#4285F4;--kt:#1A73E8}.nm-drawer[data-k="out"],.nm-drawer[data-k="hub"]{--k:#34A853;--kt:#188038}.nm-drawer[data-k="prt"]{--k:#FBBC05;--kt:#B06000}.nm-drawer[data-k="js"]{--k:#06C755;--kt:#188038}
+.nm-drawer .nm-dh{border-bottom:0;background:linear-gradient(90deg,#4285F4 0 25%,#EA4335 25% 50%,#FBBC05 50% 75%,#34A853 75%) bottom/100% 4px no-repeat}
+.nm-drawer .ttl{display:flex;align-items:center;gap:12px;margin-top:6px}
+.nm-drawer .nm-ico{width:44px;height:44px;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+.nm-drawer h3{color:var(--kt,#202124);margin:0}
+.nm-drawer .nm-kind{background:#fff;color:var(--kt,#1A73E8);border:1px solid var(--k,#4285F4)}
+.nm-drawer .nm-ds{color:#5F6368}
+.nm-drawer .nm-db ul{list-style:none;padding-left:0}
+.nm-drawer .nm-db li{position:relative;padding-left:22px}
+.nm-drawer .nm-db li::before{content:"";position:absolute;left:2px;top:.55em;width:11px;height:11px;border-radius:50%;background:#4285F4}
+.nm-drawer .nm-db li:nth-child(4n+2)::before{background:#34A853}.nm-drawer .nm-db li:nth-child(4n+3)::before{background:#FBBC05}.nm-drawer .nm-db li:nth-child(4n)::before{background:#EA4335}
+.nm-drawer .nm-dn{border-top-color:#EADFB4;color:#5F6368}
+.nm-drawer .nm-dn b{background:#34A853;color:#fff}
+.nm-drawer .nm-law a{color:#1A73E8}
+.nm-drawer .nm-acts .cs{background:#1A73E8;color:#fff}
 </style>
 <section class="nmap" id="map" aria-labelledby="nm-h">
   <div class="nm-in">
@@ -416,9 +456,10 @@ if(location.hash){const id=decodeURIComponent(location.hash.slice(1));setTimeout
       <button class="nm-btn" id="nmPlay" type="button">▶ 播放動畫導覽</button>
     </div>
     <div class="nm-legend">
-      <span><i style="background:var(--nm-in)"></i>金色＝自己填</span>
-      <span><i style="background:var(--nm-out)"></i>深藍＝自動算、自動印</span>
-      <span><i style="background:var(--nm-js)"></i>綠色＝交給建碩</span>
+      <span><i style="background:var(--nm-in)"></i>藍＝自己填</span>
+      <span><i style="background:var(--nm-out)"></i>綠＝自動算（看帳）</span>
+      <span><i style="background:var(--nm-prt)"></i>黃＝列印</span>
+      <span><i style="background:var(--nm-js)"></i>LINE 綠＝交給建碩</span>
     </div>
     <div class="nm-board" id="nmBoard">
       <div class="nm-stage" id="nmStage"><svg class="nm-edges" id="nmEdges" viewBox="0 0 1240 660" aria-hidden="true"></svg></div>
@@ -434,10 +475,10 @@ if(location.hash){const id=decodeURIComponent(location.hash.slice(1));setTimeout
 <aside class="nm-drawer" id="nmDrawer" aria-hidden="true" aria-labelledby="nmDT">
   <div class="nm-dh">
     <div class="nm-row"><span class="nm-kind" id="nmDK"></span><button class="nm-x" id="nmX" type="button" aria-label="關閉說明">×</button></div>
-    <h3 id="nmDT"></h3>
+    <div class="ttl"><span id="nmDI"></span><h3 id="nmDT"></h3></div>
     <div class="nm-ds" id="nmDS"></div>
   </div>
-  <div class="nm-db"><ul id="nmDL"></ul><div class="nm-dn"><b>建碩客戶專用</b>成為建碩客戶即可使用這份 Excel。</div><div class="nm-acts"><a class="ln" href="https://line.me/R/ti/p/%40256ojohr" target="_blank" rel="noopener">LINE 問我們</a><a class="cs" href="consult.html">預約諮詢</a></div></div>
+  <div class="nm-db"><ul id="nmDL"></ul><div class="nm-dn"><b>建碩陪您學會</b>記帳報稅交給建碩，我們也教您用這份 Excel 帳本。</div><div class="nm-acts"><a class="ln" href="https://line.me/R/ti/p/%40256ojohr" target="_blank" rel="noopener">LINE 問我們</a><a class="cs" href="consult.html">預約諮詢</a></div></div>
 </aside>
 <script>
 (()=>{
@@ -446,27 +487,29 @@ const NODES=[
  {id:"base",x:30,y:250,k:"in",kind:"設一次",t:"基本資料設定",d:"公司、帳戶、客戶、分類",s:"第一次設好，之後記帳多半只要點選。",b:["公司、銀行帳戶、客戶、廠商","收入與支出分類，可依行業調整","設好後各頁都有下拉選單"]},
  {id:"ins",x:30,y:470,k:"in",kind:"每年一次",t:"勞健保級距",d:"貼上官方分級表",s:"每年貼上官方分級表，勞健保自動算。",b:["員工勞保、健保、勞退自動帶出","不用自己查級距"]},
  {id:"tx",x:300,y:28,k:"in",kind:"每天",t:"收付登記",d:"每筆錢一列，多用點選",s:"每天的收錢、付錢都記在這裡。",b:["收入、支出、帳戶互轉","還沒收到的錢會一直追蹤","漏填的格子會變色提醒"]},
- {id:"tmp",x:300,y:160,k:"in",kind:"自動沖銷",t:"暫收・暫付・代墊",d:"幫客戶墊的錢不漏收",s:"代墊款另外追蹤，對方還錢自動沖銷。",b:["代墊、預支、押金分開記","月底請款不會漏"]},
+ {id:"tmp",x:300,y:160,k:"in",kind:"自動沖銷",t:"暫收・暫付・代墊",d:"幫客戶墊的錢不漏收",s:"代墊款另外追蹤，對方還錢自動沖銷。",b:["代墊、預支、押金、銀行借款分開記","月底請款不會漏"]},
  {id:"fixed",x:300,y:292,k:"in",kind:"每月一勾",t:"固定收支表",d:"房租、月費登記一次",s:"固定的錢登記一次，每月勾一下就好。",b:["房租、月費、固定收入","過了約定日還沒勾會提醒"]},
  {id:"hr",x:300,y:424,k:"in",kind:"到職／離職",t:"人事主檔",d:"員工資料、投保、調薪",s:"員工資料、年資、特休、投保集中管理。",b:["到職、離職會提醒加退保","年資、特休自動算","調薪另記一筆，以前月份的薪資不會變"]},
- {id:"chg",x:300,y:556,k:"in",kind:"每月",t:"本月薪資異動",d:"請假、獎金、加班",s:"只有例外才登記，其餘薪資自動算。",b:["請假填時數就自動扣","獎金、加班一筆一列"]},
+ {id:"chg",x:300,y:556,k:"in",kind:"每月",t:"本月薪資異動",d:"請假、獎金、加班",s:"只有例外才登記，其餘薪資自動算。",b:["請假填時數就自動扣","獎金、加班、所得稅扣繳一筆一列"]},
  {id:"contract",x:570,y:70,k:"in",kind:"往來",t:"客戶合約",d:"月費、到期提醒",s:"每家客戶的合約與月費，快到期會提醒。",b:["簽約中／已解約一目了然","合約期間收入自動加總"]},
  {id:"labor",x:570,y:480,k:"in",kind:"非員工",t:"勞務報酬",d:"外包、講師、單次案件",s:"付給外包、講師的錢，扣繳自動算。",b:["勞務報酬單一張印兩聯","年底自動彙總"]},
  {id:"boss",x:560,y:262,k:"hub",kind:"全部匯總",t:"老闆看帳",d:"收支、欠款、提醒、寄單據倒數",s:"所有資料自動匯到這一頁，老闆一眼看完。",b:["收支比較、帳戶餘額、圖表","該催款、該付款、該發薪自動提醒","寄單據前自動倒數提醒","不用輸入，打開就看"]},
- {id:"arap",x:815,y:110,k:"out",kind:"誰欠誰",t:"應收應付・對帳單",d:"帳齡、每家客戶賺多少",s:"誰欠多久、每家客戶賺多少，自動整理。",b:["依逾期天數分好","對帳單整張印出就能寄"]},
- {id:"pay",x:815,y:420,k:"out",kind:"發薪",t:"薪資清冊・薪資單",d:"核對、列印、簽收",s:"發薪前核對，薪資單直接列印。",b:["一張紙印四人薪資單","特休未休工資也一併列出","附員工簽收表"]},
- {id:"send",x:1036,y:220,k:"out",kind:"寄單據",t:"寄單據提醒",d:"主畫面紅字提醒何時寄",s:"打開主畫面，最上方紅字就是下次寄單據的日期與期別。",b:["主畫面最上方紅字：下次寄出日與要寄的期別","寄件日前，主畫面和老闆看帳會倒數提醒","單數月 1 日寄出、4 日前寄達建碩"]},
+ {id:"arap",x:815,y:110,k:"out",kind:"誰欠誰",t:"應收應付・對帳單",d:"未到期、已逾期、每家客戶賺多少",s:"誰欠多久、每家客戶賺多少，自動整理。",b:["未到期、已逾期分開看","對帳單整張印出就能寄"]},
+ {id:"pay",x:815,y:420,k:"prt",kind:"發薪",t:"薪資清冊・薪資單",d:"核對、列印、簽收",s:"發薪前核對，薪資單直接列印。",b:["一張紙印四人薪資單，看提示印第幾頁","特休未休工資也一併列出","附員工簽收表"]},
+ {id:"send",x:1036,y:220,k:"prt",kind:"寄單據",t:"寄單據提醒",d:"主畫面紅字提醒何時寄",s:"打開主畫面，最上方紅字就是下次寄單據的日期與期別。",b:["主畫面最上方紅字：下次寄出日與要寄的期別","寄件日前，主畫面和老闆看帳會倒數提醒","前一個月最後一個上班日寄出、單數月 4 日前寄達建碩"]},
  {id:"line",x:1036,y:420,k:"js",kind:"交給建碩",t:"建碩官方 LINE",d:"寄出說一聲，報稅交給建碩",s:"單據寄出後 LINE 說一聲，記帳報稅交給建碩。",b:["寄出後在 LINE 告知","有問題直接問"]}
 ];
 const LAW={"ins": [["勞保局", "https://www.bli.gov.tw/"], ["健保署", "https://www.nhi.gov.tw/"]], "hr": [["勞基法第 7 條", "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=N0030001&flno=7"], ["勞保條例第 11 條", "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=N0050001&flno=11"]], "chg": [["勞工請假規則", "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0030006"]], "labor": [["所得稅法第 88 條", "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=G0340003&flno=88"]], "pay": [["勞基法第 23 條", "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=N0030001&flno=23"], ["勞基法第 38 條", "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=N0030001&flno=38"]], "send": [["營業稅法第 35 條", "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=G0340080&flno=35"]]};
 const EDGES=[["home","base"],["base","tx"],["base","hr"],["ins","hr"],["tx","boss"],["tmp","boss"],["fixed","boss"],["hr","boss"],["chg","boss"],["contract","boss"],["labor","boss"],["tx","contract"],["chg","labor"],["boss","arap"],["boss","pay"],["labor","pay"],["arap","send"],["pay","send"],["send","line"]];
 const ORDER=["home","base","tx","tmp","fixed","contract","hr","chg","labor","boss","arap","pay","send","line"];
-const KIND={in:"自己填",out:"自動",hub:"匯總",js:"建碩"};
+const KIND={in:"自己填",out:"看帳",hub:"匯總",js:"建碩",prt:"列印"};
+const ICO={home:'<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>',base:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/>',ins:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>',tx:'<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/>',tmp:'<path d="M7 4v14l-3-3M17 20V6l3 3"/>',fixed:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M8 15l2 2 4-4"/>',hr:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.5-6 8-6s7 2 8 6"/>',chg:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/>',contract:'<path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h7M9 16h5"/>',labor:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5 6.5-5s5.7 1.5 6.5 5"/><path d="M17 8h5M19.5 5.5v5"/>',boss:'<path d="M5 20V11M11 20V5M17 20v-7M3 20h18"/>',arap:'<path d="M4 8h14l-3-3M20 16H6l3 3"/>',pay:'<path d="M7 9V3h10v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/>',send:'<path d="M3 11l18-8-8 18-2-8z"/>',line:'<path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h8"/>'};
+const ico=n=>`<span class="nm-ico ${n.k}" aria-hidden="true"><svg viewBox="0 0 24 24">${ICO[n.id]||ICO.tx}</svg></span>`;
 const $=id=>document.getElementById(id);
 const stage=$("nmStage"),svg=$("nmEdges"),board=$("nmBoard"),list=$("nmList"),drawer=$("nmDrawer"),cap=$("nmCap");
 document.body.appendChild(drawer);const E={},L={};
-function html(n){return `<div class="k"><span>${n.kind}</span><span class="nm-chip">${KIND[n.k]}</span></div><h3>${n.t}</h3><p>${n.d}</p>`}
-const cls=n=>"nm-node"+(n.k==="out"?" out":n.k==="hub"?" hub":n.k==="js"?" js":"");
+function html(n){return `<div class="k"><span>${n.kind}</span><span class="nm-chip">${KIND[n.k]}</span></div><div class="ttl">${ico(n)}<h3>${n.t}</h3></div><p>${n.d}</p>`}
+const cls=n=>"nm-node"+(n.k==="out"?" out":n.k==="hub"?" hub":n.k==="js"?" js":n.k==="prt"?" prt":"");
 NODES.forEach((n,i)=>{
   const b=document.createElement("button");b.type="button";b.className=cls(n);b.style.left=n.x+"px";b.style.top=n.y+"px";
   b.innerHTML=html(n)+'<span class="nm-port l"></span><span class="nm-port r"></span>';b.addEventListener("click",()=>{stop();open(n.id)});stage.appendChild(b);E[n.id]=b;
@@ -485,7 +528,7 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{draw();fi
 function open(id){unspot();const n=NODES.find(x=>x.id===id);
   Object.entries(E).forEach(([k,e])=>e.classList.toggle("on",k===id));Object.entries(L).forEach(([k,e])=>e.classList.toggle("on",k===id));
   svg.querySelectorAll("path").forEach(p=>p.classList.toggle("hot",p.dataset.a===id||p.dataset.b===id));
-  $("nmDK").textContent=n.kind;$("nmDT").textContent=n.t;$("nmDS").textContent=n.s;$("nmDL").innerHTML=n.b.map(x=>`<li>${x}</li>`).join("");let lw=$("nmLaw");if(!lw){lw=document.createElement("div");lw.id="nmLaw";lw.className="nm-law";$("nmDL").after(lw)}lw.innerHTML=LAW[id]?"依據："+LAW[id].map(([a,u])=>`<a href="${u}" target="_blank" rel="noopener">${a} ↗</a>`).join("、"):"";lw.hidden=!LAW[id];
+  $("nmDK").textContent=n.kind;$("nmDI").innerHTML=ico(n);drawer.dataset.k=n.k;$("nmDT").textContent=n.t;$("nmDS").textContent=n.s;$("nmDL").innerHTML=n.b.map(x=>`<li>${x}</li>`).join("");let lw=$("nmLaw");if(!lw){lw=document.createElement("div");lw.id="nmLaw";lw.className="nm-law";$("nmDL").after(lw)}lw.innerHTML=LAW[id]?"依據："+LAW[id].map(([a,u])=>`<a href="${u}" target="_blank" rel="noopener">${a} ↗</a>`).join("、"):"";lw.hidden=!LAW[id];
   drawer.classList.add("open");drawer.setAttribute("aria-hidden","false")}
 function close(){drawer.classList.remove("open");drawer.setAttribute("aria-hidden","true")}
 $("nmX").addEventListener("click",()=>{stop();close()});
@@ -578,16 +621,16 @@ addEventListener('hashchange',fromHash);setTimeout(fromHash,500);
 
         <div class="sheet" aria-label="老闆看帳" aria-live="polite">
           <div class="tabs"><span class="tab blue" style="cursor:default;background:#fff;font-weight:700">老闆看帳</span></div>
-          <div class="sh-h"><div><b>金好賣網拍有限公司｜老闆看帳</b><small style="display:block">示範公司與人名皆為虛構</small></div><span class="chip calc">▣ 報表頁</span></div>
+          <div class="sh-h boss-h"><div><b>老闆看帳｜金好賣網拍有限公司</b><small style="display:block">示範公司與人名皆為虛構</small></div><span class="chip calc">▣ 報表頁</span></div>
           <div class="pane">
             <div class="qbar"><label for="q-y">查詢年份 ▼</label><select class="dd" id="q-y"><option>2026</option></select><label for="q-m">查詢月份 ▼</label><select class="dd" id="q-m"></select></div>
-            <div class="taxbar" id="tax"></div>
-            <div><div style="font-weight:700;font-size:14px;margin-bottom:6px">智慧提醒中心</div><div class="cards" id="cards"></div></div>
+            
+            <div><div style="font-weight:700;font-size:14px;margin-bottom:6px">智慧提醒中心</div><div class="cards" id="cards"></div><div class="xiao" id="tax"></div></div>
             <div class="grid-wrap" style="border:0">
               <table class="sum" aria-label="收支狀況"><thead><tr><th>① 收支狀況</th><th>本月</th><th>上月</th><th>較上月</th></tr></thead><tbody id="sum"></tbody></table>
             </div>
-            <div class="charts"><div class="chart"><h4>本月收入來源　前 5 名</h4><div id="c-in"></div></div><div class="chart out"><h4>本月支出去向　前 5 名</h4><div id="c-out"></div></div></div>
-            <p class="note">寄單據倒數依今天日期計算；申報與稅額由建碩處理。</p>
+            <div class="charts"><div class="chart"><h4>本年每家客戶賺多少</h4><div id="c-cust"></div></div><div class="chart"><h4>本年各業務收入</h4><div id="c-biz"></div></div></div><div class="charts"><div class="chart"><h4>本月收入來源　前 5 名</h4><div id="c-in"></div></div><div class="chart out"><h4>本月支出去向　前 5 名</h4><div id="c-out"></div></div></div>
+            <p class="note">紅字小抄只列要注意的錢；寄單據、加保等提醒在 Excel 主畫面給記帳的人看。申報與稅額由建碩處理。</p>
           </div>
         </div>
       </div>
@@ -599,27 +642,37 @@ addEventListener('hashchange',fromHash);setTimeout(fromHash,500);
       <div class="eyebrow">Excel 使用說明</div>
       <h2 id="m-h">Excel 裡附的使用說明</h2>
       <p class="lede">每一頁上方都有說明列，另外還有一整頁使用說明和「行業記帳須知」。以下摘錄給你先看看。</p>
+      <div class="mgrid" style="margin-bottom:22px">
+        <div class="mcard"><h3>✓ 適合您，如果…</h3><dl>
+          <div><dd>沒有專職會計，想自己看懂每個月賺多少、花多少。</dd></div>
+          <div><dd>每天有收有付，想知道誰還沒付錢、自己什麼時候要付錢。</dd></div>
+          <div><dd>有幾位員工，想把薪資、勞健保、請假放在同一份帳本。</dd></div>
+        </dl></div>
+        <div class="mcard"><h3>可能不適合，如果…</h3><dl>
+          <div><dd>需要好幾個人同時記帳：這是一份 Excel 檔，同一時間一人修改。</dd></div>
+          <div><dd>只用手機或 Mac 記帳：目前以 Windows 版 Excel 為準。</dd></div>
+          <div><dd>已經在用 ERP 或進銷存系統：繼續用原本的系統就好。</dd></div>
+        </dl></div>
+      </div>
       <div class="mgrid">
         <div class="mcard"><h3>① 顏色怎麼看</h3><dl>
-          <div><dt><span class="sw" style="background:#FFF6DE"></span>金色分頁／香檳金格子</dt><dd>要自己輸入或下拉選擇的地方：基本資料設定、收付登記、固定收支表、人事主檔、本月薪資異動。</dd></div>
-          <div><dt><span class="sw" style="background:#E9EEF4"></span>藍色分頁／灰藍格子</dt><dd>系統自動計算的報表與列印頁，不用輸入：老闆看帳、應收應付總覽、對帳單、薪資清冊、薪資單、簽收表。</dd></div>
-          <div><dt><span class="sw" style="background:#FBE3DE"></span>淡紅色格子</dt><dd>代表「漏填」，例如有金額卻沒選收支別、選了未收付卻沒填預計日。</dd></div>
+          <div><dt><span class="sw" style="background:#1A73E8"></span>藍色分頁＝要自己輸入</dt><dd>基本資料設定、收付登記、固定收支表、客戶合約、人事主檔、本月薪資異動等；淡藍格子是要填或下拉選的地方。</dd></div><div><dt><span class="sw" style="background:#34A853"></span>綠色分頁＝看帳</dt><dd>老闆看帳、應收應付總覽、客戶別收支、專案利潤，全部自動算，不用輸入。</dd></div><div><dt><span class="sw" style="background:#FBD24E"></span>黃色分頁＝列印交件</dt><dd>對帳單、薪資清冊、薪資單、簽收表、勞務報酬單、扣繳彙總；灰色格子是自動帶出的。</dd></div><div><dt><span class="sw" style="background:#D93025"></span>紅色分頁＝說明與法規</dt><dd>使用說明、行業記帳須知、法規依據。紅色的字只用在提醒（逾期、到期、寄單據）。</dd></div><div><dt><span class="sw" style="background:#FBE3DE"></span>淡紅色格子</dt><dd>代表「漏填」，例如有金額卻沒選收支別、選了未收付卻沒填預計日。</dd></div>
           <div><dt>▼ 下拉選單</dt><dd>大多數下拉只是「快速選」，也可以直接打字；收支別、帳戶、收付狀態、員工、假別這些會影響計算的欄位，要從清單選。</dd></div>
         </dl></div>
         <div class="mcard"><h3>② 每天怎麼用</h3><dl>
           <div><dt>收付登記</dt><dd>每筆錢進出登一列：先選收支別，再選分類和往來對象，內容寫在摘要；金額一律正數。還沒收到或還沒付出去的錢，就把收付狀態選「未收付」並填預計日。</dd></div>
           <div><dt>幫客戶代墊、會請款</dt><dd>收支別選「暫付」、類別選「代墊費用」；對方還錢時登「暫收」同一對象，系統自動沖銷。</dd></div>
-          <div><dt>買設備</dt><dd>付款時記一筆支出；可用多年的設備再到「固定資產折舊」登記一次，系統會算出折舊與帳面價值。</dd></div>
+          <div><dt>買設備</dt><dd>付款時記一筆支出；可用多年的設備再到「固定資產折舊」登記一次，系統會算出折舊與帳面價值。</dd><dt>向銀行借款</dt><dd>借到的錢記「暫收・銀行借款」，每期還的本金記「暫付・銀行借款」，只有利息記成支出。借款不是收入、還本金不是費用。</dd><dt>開支票付款</dt><dd>開票時記「未收付」，預計收付日填票期；兌現後改「已收付」。</dd><dt>月底檢查</dt><dd>看收付登記上方「需補資料／可能重複」，兩個都是 0 筆才算記完；同一天、同對象、同金額打了兩次，那一列會出現「⚠ 可能重複」。</dd></div>
         </dl></div>
         <div class="mcard"><h3>③ 報稅提醒</h3><dl>
           <div><dt>在基本資料設定選「營業稅身分 ▼」</dt><dd>系統就知道要提醒哪些申報，並依「報稅提前提醒（天）」提早通知。</dd></div>
           <div><dt>1 月、5 月一起寄</dt><dd>1 月那次連同全年薪資、租金、勞務費資料一起寄（建碩申報扣繳憑單）；5 月那次連同營所稅結算資料一起寄（建碩辦理營所稅結算申報）。</dd></div>
-          <div><dt>寄單據倒數</dt><dd>營業稅申報月的 1 日要寄出上兩個月的發票、收據，4 日前寄達建碩。寄達前 7 天開始提醒，以 11–12 月為例，官方 LINE 會在 12/28 開始傳訊息提醒；寄出後，請在 LINE 按一下【✅ 已寄出】。</dd></div>
+          <div><dt>寄單據倒數</dt><dd>上兩個月的發票、收據，請在單數月 1 日的前一個上班日寄出（Excel 自動跳過週末），4 日前寄達建碩。寄出期限前 3 天起，Excel 的老闆看帳和主畫面會用紅字倒數；綁定官方 LINE 的客戶也會收到提醒，寄出後請在 LINE 按一下【✅ 已寄出】。</dd></div>
         </dl></div>
         <div class="mcard"><h3>④ 每月與每年</h3><dl>
-          <div><dt>本月薪資異動</dt><dd>請假、獎金、加班費、其他扣款、本月不發都登在這一頁，一筆一列；請假填時數就會自動扣款。月薪、津貼、勞健保會自動算。</dd></div>
-          <div><dt>薪資清冊與列印</dt><dd>一張 A4 印 4 人薪資單，附員工簽收表。</dd></div>
-          <div><dt>開新年度</dt><dd>另存新檔、改會計年度、清空香檳金格子；勞健保級距貼上當年度分級表，看到 ✓ 就完成。</dd></div>
+          <div><dt>本月薪資異動</dt><dd>請假、獎金、加班費、其他扣款、所得稅扣繳、本月不發都登在這一頁，一筆一列；請假填時數就會自動扣款。月薪、津貼、勞健保會自動算。</dd></div>
+          <div><dt>薪資清冊與列印</dt><dd>一張 A4 印 4 人薪資單，附員工簽收表。畫面上會提示「請列印第 1–2 頁」，列印時在「頁數」填起訖頁就好，不用整份印。</dd></div>
+          <div><dt>開新年度</dt><dd>另存新檔、改會計年度、清空淡藍格子；勞健保級距貼上當年度分級表，看到 ✓ 就完成。</dd></div>
         </dl></div>
       </div>
       <p class="copy">「建碩記帳 Excel」為建碩會計師事務所設計，內容與版面受著作權保護。</p>
@@ -632,7 +685,7 @@ addEventListener('hashchange',fromHash);setTimeout(fromHash,500);
       <div class="eyebrow" style="color:var(--gold-bright);justify-content:center">LINE 諮詢</div>
       <h2 id="cta-h" style="margin-top:14px"><em>建</em>業有伴，<em>碩</em>果可期</h2>
       <p class="ask">想用在你的公司？</p>
-      <p>成為建碩的客戶就能使用。<br>手機請直接點下方按鈕加好友；電腦請用手機掃描下面的 QR Code。</p>
+      <p>記帳報稅交給建碩，我們也教您用這份 Excel 帳本。<br>手機、電腦都可以直接點下方按鈕加入 LINE；電腦沒裝 LINE，請用手機掃描下面的 QR Code。</p>
       <figure class="qr qrbig" style="margin-top:32px"><span class="qt">建碩會計師事務所</span><img src="qr.png" width="300" height="300" alt="建碩會計師事務所 LINE 官方帳號 QR Code，LINE ID @256ojohr"><span class="qid">LINE ID：@256ojohr</span></figure>
       <div class="cta-acts">
         <a class="jh-bk" href="consult.html?from=專業版">預約諮詢</a>
@@ -690,24 +743,31 @@ addEventListener('hashchange',fromHash);setTimeout(fromHash,500);
   (() => { const h = document.querySelector('header.top'); const set = () => document.documentElement.style.setProperty('--hdr', h.offsetHeight + 'px'); set(); addEventListener('resize', set); })();
   /* ===== 資料：虛構的「金好賣網拍有限公司」 ===== */
   const LISTS = {
-    收入分類: ['商品銷售', '團購訂單', '運費收入', '其他收入'],
+    收入分類: ['平台銷售', '官網銷售', '團購訂單', '企業禮盒', '運費收入', '其他收入'],
     支出分類: ['進貨成本', '平台手續費', '物流運費', '包材', '廣告行銷', '房租'],
     暫收付類別: ['代墊費用', '押金', '預收預付'],
-    客戶: ['網路平台撥款', '林阿姨團購', '李阿姨團購'],
-    廠商: ['阿明批發', '快快到物流', '好紙箱包材行', '金鑫房東'],
+    客戶: ['好物平台撥款', '樂購平台撥款', '官網金流撥款', '林阿姨團購', '福氣科技', '李阿姨團購'],
+    廠商: ['阿明批發', '快快到物流', '好紙箱包材行', '金鑫房東', '好讚廣告'],
   };
   const R = (m, d, k, c, w, memo, doc, a, st = '已收付') => ({ m, d: `${m}/${d}`, k, c, w, memo, doc, a, st });
   const rows = [
-    R(9, 15, '收入', '商品銷售', '網路平台撥款', '9/1–9/15 撥款', '二聯式發票', 142000), R(9, 30, '收入', '商品銷售', '網路平台撥款', '9/16–9/30 撥款', '二聯式發票', 136000),
-    R(9, 5, '支出', '進貨成本', '阿明批發', '9 月進貨', '三聯式發票', 121000), R(9, 1, '支出', '房租', '金鑫房東', '倉庫 9 月租金', '三聯式發票', 28000), R(9, 20, '支出', '物流運費', '快快到物流', '9 月運費', '三聯式發票', 7600),
-    R(10, 15, '收入', '商品銷售', '網路平台撥款', '10/1–10/15 撥款', '二聯式發票', 168000), R(10, 31, '收入', '商品銷售', '網路平台撥款', '10/16–10/31 撥款', '二聯式發票', 152000),
-    R(10, 22, '收入', '團購訂單', '林阿姨團購', '柚子禮盒', '三聯式發票', 32000), R(10, 6, '支出', '進貨成本', '阿明批發', '10 月進貨', '三聯式發票', 138000),
-    R(10, 31, '支出', '平台手續費', '網路平台撥款', '10 月手續費', '三聯式發票', 15600), R(10, 20, '支出', '物流運費', '快快到物流', '10 月運費', '三聯式發票', 8900),
+    R(9, 15, '收入', '平台銷售', '好物平台撥款', '9/1–9/15 撥款', '二聯式發票', 142000), R(9, 30, '收入', '平台銷售', '好物平台撥款', '9/16–9/30 撥款', '二聯式發票', 136000),
+    R(9, 5, '支出', '進貨成本', '阿明批發', '9 月進貨', '三聯式發票', 150000), R(9, 1, '支出', '房租', '金鑫房東', '倉庫 9 月租金', '三聯式發票', 28000), R(9, 20, '支出', '物流運費', '快快到物流', '9 月運費', '三聯式發票', 7600),
+    R(10, 15, '收入', '平台銷售', '好物平台撥款', '10/1–10/15 撥款', '二聯式發票', 168000), R(10, 31, '收入', '平台銷售', '好物平台撥款', '10/16–10/31 撥款', '二聯式發票', 152000),
+    R(10, 22, '收入', '團購訂單', '林阿姨團購', '柚子禮盒', '三聯式發票', 32000), R(10, 6, '支出', '進貨成本', '阿明批發', '10 月進貨', '三聯式發票', 220000),
+    R(10, 31, '支出', '平台手續費', '好物平台撥款', '10 月手續費', '三聯式發票', 15600), R(10, 20, '支出', '物流運費', '快快到物流', '10 月運費', '三聯式發票', 8900),
     R(10, 12, '支出', '包材', '好紙箱包材行', '紙箱、氣泡紙', '三聯式發票', 2700), R(10, 1, '支出', '房租', '金鑫房東', '倉庫 10 月租金', '三聯式發票', 28000),
-    R(11, 15, '收入', '商品銷售', '網路平台撥款', '11/1–11/15 撥款', '二聯式發票', 186000), R(11, 30, '收入', '商品銷售', '網路平台撥款', '11/16–11/30 撥款（雙 11）', '二聯式發票', 214000, '未收付'),
-    R(11, 18, '收入', '團購訂單', '林阿姨團購', '年節禮盒', '三聯式發票', 48000, '未收付'), R(11, 6, '支出', '進貨成本', '阿明批發', '11 月進貨', '三聯式發票', 152000),
+    R(11, 15, '收入', '平台銷售', '好物平台撥款', '11/1–11/15 撥款', '二聯式發票', 186000), R(11, 30, '收入', '平台銷售', '好物平台撥款', '11/16–11/30 撥款（雙 11）', '二聯式發票', 214000, '未收付'),
+    R(11, 18, '收入', '團購訂單', '林阿姨團購', '年節禮盒', '三聯式發票', 48000, '未收付'), R(11, 6, '支出', '進貨成本', '阿明批發', '11 月進貨', '三聯式發票', 300000),
     R(11, 20, '支出', '物流運費', '快快到物流', '11 月運費', '三聯式發票', 9800), R(11, 12, '支出', '包材', '好紙箱包材行', '紙箱、氣泡紙', '三聯式發票', 3200),
     R(11, 1, '支出', '房租', '金鑫房東', '倉庫 11 月租金', '三聯式發票', 28000), R(11, 8, '暫付', '代墊費用', '林阿姨團購', '代墊宅配費', '收據', 1200),
+    R(9, 25, '收入', '平台銷售', '樂購平台撥款', '9 月撥款', '二聯式發票', 70000), R(9, 28, '收入', '官網銷售', '官網金流撥款', '9 月官網訂單', '二聯式發票', 36000), R(9, 28, '收入', '運費收入', '官網金流撥款', '9 月運費收入', '二聯式發票', 2600),
+    R(9, 30, '支出', '平台手續費', '好物平台撥款', '9 月手續費', '三聯式發票', 13400), R(9, 30, '支出', '平台手續費', '樂購平台撥款', '9 月手續費', '三聯式發票', 6600), R(9, 10, '支出', '廣告行銷', '好讚廣告', '9 月社群廣告', '三聯式發票', 10000),
+    R(10, 25, '收入', '平台銷售', '樂購平台撥款', '10 月撥款', '二聯式發票', 82000), R(10, 28, '收入', '官網銷售', '官網金流撥款', '10 月官網訂單', '二聯式發票', 41000), R(10, 28, '收入', '運費收入', '官網金流撥款', '10 月運費收入', '二聯式發票', 3100),
+    R(10, 31, '支出', '平台手續費', '樂購平台撥款', '10 月手續費', '三聯式發票', 7800), R(10, 10, '支出', '廣告行銷', '好讚廣告', '10 月社群廣告', '三聯式發票', 12000),
+    R(11, 25, '收入', '平台銷售', '樂購平台撥款', '11 月撥款', '二聯式發票', 96000), R(11, 28, '收入', '官網銷售', '官網金流撥款', '11 月官網訂單', '二聯式發票', 58000), R(11, 28, '收入', '運費收入', '官網金流撥款', '11 月運費收入', '二聯式發票', 4200),
+    R(11, 20, '收入', '企業禮盒', '福氣科技', '員工年節禮盒 120 份', '三聯式發票', 72000, '未收付'),
+    R(11, 30, '支出', '平台手續費', '好物平台撥款', '11 月手續費', '三聯式發票', 18600), R(11, 30, '支出', '平台手續費', '樂購平台撥款', '11 月手續費', '三聯式發票', 9100), R(11, 10, '支出', '廣告行銷', '好讚廣告', '11 月社群廣告（雙 11）', '三聯式發票', 15000),
   ];
   const staff = [
     { n: '甄帥', dep: '門市部', m: 3, d: '3/1', a: 36000 }, { n: '林真美', dep: '出貨部', m: 3, d: '3/1', a: 32000 },
@@ -789,7 +849,7 @@ addEventListener('hashchange',fromHash);setTimeout(fromHash,500);
     const ar = cur.filter(r => r.k === '收入' && r.st === '未收付').reduce((t, r) => t + r.a, 0), ap = cur.filter(r => r.k === '支出' && r.st === '未收付').reduce((t, r) => t + r.a, 0);
     const adv = rows.filter(r => r.k === '暫付' && r.m <= month).reduce((t, r) => t + r.a, 0) - rows.filter(r => r.k === '暫收' && r.m <= month).reduce((t, r) => t + r.a, 0);
     const hires = staff.filter(s => s.m === month);
-    const card = (hot, t, s, i) => `<div class="card${hot ? ' hot' : ''}"><small>${t}</small><strong>${s}</strong><i>${i}</i></div>`;
+    let ci = 0; const card = (hot, t, s, i) => `<div class="card c${ci++}${hot ? ' hot' : ''}"><small>${t}</small><strong>${s}</strong><i>${i}</i></div>`;
     $('cards').innerHTML = [
       card(ar > 0, '① 應收催款', ar ? `NT$ ${fmt(ar)}` : '✓ 無待收', ar ? '別人還欠我' : '本月都收齊了'),
       card(ap > 0, '② 應付付款', ap ? `NT$ ${fmt(ap)}` : '✓ 無待付', ap ? '我還欠別人' : '本月都付清了'),
@@ -802,30 +862,39 @@ addEventListener('hashchange',fromHash);setTimeout(fromHash,500);
     const due = TAX.filter(x => x.d >= base && (isVat || !/營業稅/.test(x.t))).sort((a, b) => a.d - b.d);
     const near = due.filter(x => (x.d - base) / 864e5 <= advDays);
     const mn = mailNote();
-    $('tax').innerHTML = isVat ? `<div class="mailnote">${mn}</div>`
-      : `<div class="mailnote">${mn}</div><span>免用發票（小規模）：營業稅由國稅局每季核定，建碩會通知您繳款。</span>`;
+    const unpaid = list => { const g = {}; list.forEach(r => g[r.w] = (g[r.w] || 0) + r.a); return Object.entries(g).map(([w, a]) => `${w} ${fmt(a)}`).join('、'); };
+    const arL = unpaid(rows.filter(r => r.k === '收入' && r.st === '未收付' && r.m <= month)), apL = unpaid(rows.filter(r => r.k === '支出' && r.st === '未收付' && r.m <= month));
+    const advL = (() => { const g = {}; rows.filter(r => r.m <= month && (r.k === '暫付' || r.k === '暫收')).forEach(r => g[r.w] = (g[r.w] || 0) + (r.k === '暫付' ? r.a : -r.a)); return Object.entries(g).filter(x => x[1] > 0).map(([w, a]) => `代墊 ${w} ${fmt(a)}`).join('、'); })();
+    const notes = [];
+    if (arL || apL) notes.push('● ' + (arL ? `別人還沒付：${arL}` : '') + (arL && apL ? '｜' : '') + (apL ? `我還沒付：${apL}` : ''));
+    if (advL) notes.push(`● 錢還沒拿回來：${advL}`);
+    $('tax').innerHTML = notes.length ? notes.map(t => `<div class="note-r">${t}</div>`).join('') : '<div class="note-ok">✓ 沒有特別要注意的錢</div>';
     const group = (list, extra) => { const g = {}; list.forEach(r => g[r.c] = (g[r.c] || 0) + r.a); if (extra) g['薪資'] = extra; return Object.entries(g).sort((a, b) => b[1] - a[1]).slice(0, 5); };
-    const bars = (el, arr) => { const max = Math.max(1, ...arr.map(x => x[1])); el.innerHTML = arr.length ? arr.map(([c, v]) => `<div class="bar"><span>${c}</span><span class="t"><i style="width:0" data-w="${(v / max * 100).toFixed(1)}%"></i></span><span class="v">${fmt(v)}</span></div>`).join('') : '<p class="empty">這個月還沒有資料</p>'; requestAnimationFrame(() => el.querySelectorAll('i').forEach(i => i.style.width = i.dataset.w)); };
+    const RAIN = ['#D93025', '#F57C00', '#FBC02D', '#7CB342', '#00897B', '#26C6DA', '#1A73E8', '#5E35B1', '#AB47BC', '#EC407A']; const BIZ = { 平台銷售: '#1A73E8', 官網銷售: '#D93025', 團購訂單: '#34A853', 企業禮盒: '#5E35B1', 運費收入: '#FBC02D', 其他收入: '#8D6E63' }; const bars = (el, arr, colorOf) => { const max = Math.max(1, ...arr.map(x => Math.abs(x[1]))); el.innerHTML = arr.length ? arr.map(([c, v], k) => `<div class="bar"><span>${c}</span><span class="t"><i style="width:0;background:${colorOf ? colorOf(c, k) : RAIN[k % 10]}" data-w="${(Math.max(0, v) / max * 100).toFixed(1)}%"></i></span><span class="v">${fmt(v)}</span></div>`).join('') : '<p class="empty">這個月還沒有資料</p>'; requestAnimationFrame(() => el.querySelectorAll('i').forEach(i => i.style.width = i.dataset.w)); };
     bars($('c-in'), group(cur.filter(r => r.k === '收入'))); bars($('c-out'), group(cur.filter(r => r.k === '支出'), pay));
+    const ytd = rows.filter(r => r.m <= month), cust = {}, biz = {};
+    ytd.forEach(r => { if (r.k === '收入') { cust[r.w] = (cust[r.w] || 0) + r.a; biz[r.c] = (biz[r.c] || 0) + r.a; } });
+    ytd.forEach(r => { if (r.k === '支出' && cust[r.w] !== undefined) cust[r.w] -= r.a; });
+    bars($('c-cust'), Object.entries(cust).sort((a, b) => b[1] - a[1]).slice(0, 10));
+    bars($('c-biz'), Object.entries(biz).sort((a, b) => b[1] - a[1]), c => BIZ[c] || '#9AA0A6');
   };
   ['vat', 'adv'].forEach(id => $(id).addEventListener('change', renderBoss));
-  /* 寄單據倒數：營業稅在單數月 15 日前申報前兩個月；單據要在申報月 4 日前寄達建碩，所以 1 日寄出，提前 4 天開始倒數 */
+  /* 寄單據倒數（跟 Excel 一樣）：單據要在單數月 4 日前寄達建碩；寄出期限＝該月 1 日的前一個上班日（跳過六日）；期限前 3 天起倒數 */
   const mailNote = () => {
     const now = new Date(new Date().toLocaleString('en-US', { timeZone: 'Asia/Taipei' }));
-    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate()), DAY = 864e5;
+    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate()), DAY = 864e5, W = '日一二三四五六';
     for (let k = 0; k < 4; k++) {
       let y = today.getFullYear(), M = today.getMonth() + 1 + k; while (M > 12) { M -= 12; y++; }
       if (M % 2 === 0) continue;
-      const send = new Date(y, M - 1, 1), arrive = new Date(y, M - 1, 4), start = new Date(send - 4 * DAY);
+      const arrive = new Date(y, M - 1, 4); let send = new Date(y, M - 1, 0); while (send.getDay() === 0 || send.getDay() === 6) send = new Date(send - DAY);
+      const start = new Date(send - 3 * DAY);
       if (today > arrive) continue;
-      const p1 = M === 1 ? 11 : M - 2, p2 = M === 1 ? 12 : M - 1, per = `${p1}–${p2} 月發票、收據、薪資、租金等單據` + (M === 1 ? '＋全年扣繳資料' : M === 5 ? '＋營所稅結算資料' : '');
-      const sd = `${M}/1`, ad = `${M}/4`, left = Math.round((send - today) / DAY);
-      if (today < start) return `📮 下次寄單據：<b>${sd} 寄出</b> ${per}（${ad} 前寄達建碩，${start.getMonth() + 1}/${start.getDate()} 起倒數提醒）`;
-      if (left === 4) return `📮 還有 <b>4 天</b>要寄出 ${per}（${sd} 寄出，${ad} 前寄達建碩）`;
-      if (left === 3 || left === 2) return `📮 還有 <b>${left} 天</b>要寄出 ${per}`;
-      if (left === 1) return `📮 還有 <b>1 天</b>，明天就要寄出 ${per}`;
-      if (left === 0) return `🔴 <b>今天請務必寄出</b> ${per}`;
-      return `⚠️ 已過寄出日，請<b>盡快寄出</b> ${per}，${ad} 前要寄達建碩`;
+      const p1 = M === 1 ? 11 : M - 2, p2 = M === 1 ? 12 : M - 1, per = `${p1}–${p2} 月發票、收據` + (M === 1 ? '＋全年薪資、租金、勞務報酬扣繳資料' : M === 5 ? '＋營所稅結算資料' : '');
+      const sd = `${send.getMonth() + 1}/${send.getDate()}（${W[send.getDay()]}）`, ad = `${M}/4`, left = Math.round((send - today) / DAY);
+      if (today < start) return `📮 下次寄單據：<b>${sd} 前寄出</b> ${per}（${ad} 前寄達建碩）`;
+      if (left >= 1) return `📮 還有 <b>${left} 天</b>，請在 ${sd} 前寄出 ${per}（${ad} 前寄達建碩）`;
+      if (left === 0) return `🔴 <b>今天請務必寄出</b> ${per}（${ad} 前寄達建碩）`;
+      return `⚠️ 請<b>盡快寄出</b> ${per}，${ad} 前要寄達建碩`;
     }
     return '';
   };
@@ -877,6 +946,39 @@ var K=Math.max(14,Math.round(w/22));for(var k=0;k<K;k++){var s=2+(k%3)*2,yy=h-((
 function loop(){t+=.004;draw();if(on)raf=requestAnimationFrame(loop)}
 fit();draw();addEventListener('resize',function(){fit();draw()});
 if(!reduce&&'IntersectionObserver' in window)new IntersectionObserver(function(e){on=e[0].isIntersecting;cancelAnimationFrame(raf);if(on)loop()}).observe(c)})();</script>
+<style>/* 老闆看帳示範：跟 Excel v83 以後的彩色版一致（11/29） */
+.boss-h{background:#34A853!important;color:#fff!important;border-bottom:4px solid #228B40}
+.boss-h small{color:#E6F4EA!important}
+.cards .card{border:0;border-radius:6px;color:#202124}
+.cards .card small{font-weight:700;text-decoration:underline;font-size:12.5px}
+.cards .card strong{font-size:19px}
+.cards .card i{opacity:1;color:#202124}
+.cards .c0{background:#FAD2CF}.cards .c0 small,.cards .c0 strong{color:#B31412}
+.cards .c1{background:#FEEFC3}.cards .c1 small,.cards .c1 strong{color:#8A4B00}
+.cards .c2{background:#D2E3FC}.cards .c2 small,.cards .c2 strong{color:#1557B0}
+.cards .c3{background:#CEEAD6}.cards .c3 small,.cards .c3 strong{color:#0D652D}
+.cards .c4{background:#E9D7FD}.cards .c4 small,.cards .c4 strong{color:#4527A0}
+.cards .c5{background:#B2EBF2}.cards .c5 small,.cards .c5 strong{color:#00695C}
+.taxbar{background:#fff!important;border:1px solid #F6AEA9!important;border-left:6px solid #D93025!important}
+.taxbar .mailnote,.taxbar .mailnote b{color:#D93025!important;font-weight:700;font-size:16px}
+.charts{margin-top:10px}
+.chart h4{color:#188038}
+.xiao{margin-top:8px;padding:6px 10px;border-top:1px solid #F6AEA9;display:grid;grid-template-columns:1fr 1fr;gap:2px 18px}
+.xiao .note-r{color:#D93025;font-weight:700;font-size:13.5px;line-height:1.5}
+.xiao .note-ok{color:#188038;font-weight:700;font-size:13.5px}
+@media (max-width:520px){.xiao{grid-template-columns:1fr}}
+.bar{grid-template-columns:110px 1fr 76px}
+.bar .t{height:14px;border-radius:3px}
+.bar .t i{border-radius:3px}
+@media (max-width:520px){.bar{grid-template-columns:84px 1fr 66px;font-size:12px}}
+</style>
+<script>/* LINE 按鈕：手機直接開 LINE app；電腦改開電腦版 LINE（line://），沒反應就提示用手機掃 QR（2026-11-29） */
+(function(){var ua=navigator.userAgent||'';var mobile=/Android|iPhone|iPad|iPod|Mobile/i.test(ua)||(navigator.maxTouchPoints>1&&/Macintosh/.test(ua));if(mobile)return;
+var tip='沒打開 LINE？請用手機掃頁面上的 QR code，或在 LINE 搜尋 @256ojohr';
+function toast(){var t=document.getElementById('jsLineTip');if(!t){t=document.createElement('div');t.id='jsLineTip';t.setAttribute('role','status');t.style.cssText='position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:99999;background:#0F2340;color:#fff;border:1px solid #C5A059;border-radius:10px;padding:12px 18px;font-size:16px;line-height:1.5;box-shadow:0 6px 20px rgba(0,0,0,.25);max-width:90vw;text-align:center';document.body.appendChild(t);}t.textContent=tip;t.style.display='block';clearTimeout(t._h);t._h=setTimeout(function(){t.style.display='none';},6000);}
+function go(){document.querySelectorAll('a[href*="line.me/R/ti/p"]').forEach(function(a){a.href='line://ti/p/@256ojohr';a.removeAttribute('target');a.title='點了打開電腦版 LINE；'+tip;a.addEventListener('click',function(){setTimeout(toast,1500);});});}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();})();</script>
+
 </body>
 </html>
 

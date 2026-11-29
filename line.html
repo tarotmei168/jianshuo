@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>加入建碩會計師事務所官方 LINE</title>
+<meta name="robots" content="noindex">
+<style>
+:root{--navy:#0F2340;--gold:#C5A059;--cream:#FFFBEF;--text:#202124;--muted:#5F6368}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--navy);color:var(--text);font-family:"Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif;display:flex;align-items:center;justify-content:center;padding:24px 16px}
+.card{background:var(--cream);border:2px solid var(--gold);border-radius:14px;max-width:440px;width:100%;padding:28px 24px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+h1{font-size:24px;margin:0 0 6px;color:var(--navy)}
+.id{font-size:18px;color:var(--muted);margin:0 0 20px}
+.btn{display:block;width:100%;background:#06C755;color:#fff;text-decoration:none;font-size:20px;font-weight:700;padding:14px 18px;border-radius:999px;margin:0 0 18px}
+.btn:hover{filter:brightness(.95)}
+img{width:240px;max-width:100%;height:auto;border-radius:8px}
+p{font-size:16px;line-height:1.7;margin:12px 0 0}
+.small{font-size:14px;color:var(--muted)}
+a.back{color:var(--navy)}
+</style>
+</head>
+<body>
+<main class="card">
+  <h1>建碩會計師事務所</h1>
+  <p class="id">官方 LINE：@256ojohr</p>
+  <a class="btn" id="open" href="https://line.me/R/ti/p/%40256ojohr">打開 LINE 加入／聯絡建碩</a>
+  <img src="qr.png" alt="建碩會計師事務所官方 LINE QR code">
+  <p id="msg">電腦沒有反應？請用手機 LINE 掃上面的 QR code，<br>或在 LINE 搜尋「@256ojohr」。</p>
+  <p class="small"><a class="back" href="index.html">回建碩會計師事務所網站</a></p>
+</main>
+<script>
+(function(){
+  var ua=navigator.userAgent||'';
+  var mobile=/Android|iPhone|iPad|iPod|Mobile/i.test(ua)||(navigator.maxTouchPoints>1&&/Macintosh/.test(ua));
+  if(mobile){ location.replace('https://line.me/R/ti/p/%40256ojohr'); return; }
+  var a=document.getElementById('open'); a.href='line://ti/p/@256ojohr';
+  a.textContent='打開電腦版 LINE 加入／聯絡建碩';
+  setTimeout(function(){ location.href='line://ti/p/@256ojohr'; },300);
+})();
+</script>
+</body>
+</html>

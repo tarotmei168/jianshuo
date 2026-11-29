@@ -474,5 +474,12 @@ var K=Math.max(14,Math.round(w/22));for(var k=0;k<K;k++){var s=2+(k%3)*2,yy=h-((
 function loop(){t+=.004;draw();if(on)raf=requestAnimationFrame(loop)}
 fit();draw();addEventListener('resize',function(){fit();draw()});
 if(!reduce&&'IntersectionObserver' in window)new IntersectionObserver(function(e){on=e[0].isIntersecting;cancelAnimationFrame(raf);if(on)loop()}).observe(c)})();</script>
+<script>/* LINE 按鈕：手機直接開 LINE app；電腦改開電腦版 LINE（line://），沒反應就提示用手機掃 QR（2026-11-29） */
+(function(){var ua=navigator.userAgent||'';var mobile=/Android|iPhone|iPad|iPod|Mobile/i.test(ua)||(navigator.maxTouchPoints>1&&/Macintosh/.test(ua));if(mobile)return;
+var tip='沒打開 LINE？請用手機掃頁面上的 QR code，或在 LINE 搜尋 @256ojohr';
+function toast(){var t=document.getElementById('jsLineTip');if(!t){t=document.createElement('div');t.id='jsLineTip';t.setAttribute('role','status');t.style.cssText='position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:99999;background:#0F2340;color:#fff;border:1px solid #C5A059;border-radius:10px;padding:12px 18px;font-size:16px;line-height:1.5;box-shadow:0 6px 20px rgba(0,0,0,.25);max-width:90vw;text-align:center';document.body.appendChild(t);}t.textContent=tip;t.style.display='block';clearTimeout(t._h);t._h=setTimeout(function(){t.style.display='none';},6000);}
+function go(){document.querySelectorAll('a[href*="line.me/R/ti/p"]').forEach(function(a){a.href='line://ti/p/@256ojohr';a.removeAttribute('target');a.title='點了打開電腦版 LINE；'+tip;a.addEventListener('click',function(){setTimeout(toast,1500);});});}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();})();</script>
+
 </body>
 </html>
