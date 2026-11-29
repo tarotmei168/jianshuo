@@ -3,7 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+<style>/* 11/29 手機：建碩字樣用圖片，大字體設定不會把「建碩」縮小 */
+.bimg,.ttl-img{display:none}
+@media (max-width:640px){
+ .bimg{display:block!important;width:min(250px,calc(100vw - 146px))!important;height:auto!important;max-width:none!important}
+ a.brand>span:not(.bx),a.jh-brand>span:not(.jh-bx){display:none!important}
+ .hero .ttl-img{display:block!important;width:min(90vw,440px)!important;height:auto!important;max-width:none!important;margin:0 auto 6px}
+ .hero .nm{display:none!important}
+ .hero h1.slg{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important;margin:0!important}
+}</style><style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 </style><style>.wip{display:block;margin-top:6px;color:#A3A8B0;font-size:.82em;font-weight:400;letter-spacing:.05em}</style>
 <meta name="color-scheme" content="only light">
 <title>建碩會計師事務所</title>
@@ -515,7 +523,7 @@ img,canvas,video{max-width:100%}
 
 <header>
   <div class="wrap hd">
-    <a class="brand" href="#top" aria-label="建碩會計師事務所 首頁"><span class="bx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9.5 12 4l9 5.5"/><path d="M4.5 9.5h15"/><path d="M6.5 12v6M10.5 12v6M13.5 12v6M17.5 12v6"/><path d="M4 20h16"/></svg></span><span><em>建碩</em>會計師事務所</span></a>
+    <a class="brand" href="#top" aria-label="建碩會計師事務所 首頁"><span class="bx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9.5 12 4l9 5.5"/><path d="M4.5 9.5h15"/><path d="M6.5 12v6M10.5 12v6M13.5 12v6M17.5 12v6"/><path d="M4 20h16"/></svg></span><span><em>建碩</em>會計師事務所</span><img class="bimg" src="img/brand_m.png" alt="建碩會計師事務所" width="196" height="35"></a>
     <button type="button" class="mt" id="mt" aria-label="開啟選單" aria-controls="mnav" aria-expanded="false"><span></span><span></span><span></span></button>
     <nav class="main" aria-label="主選單">
       <div class="it"><a href="#about">關於建碩</a></div>
@@ -542,7 +550,7 @@ img,canvas,video{max-width:100%}
   <div class="ph"><picture><source media="(max-width:880px)" srcset="img/hero_m.jpg"><img src="img/hero.jpg" alt="從下往上拍攝、直衝天際的玻璃帷幕商業大樓"></picture></div>
   <div class="wrap in">
     <div class="tx">
-            <p class="nm"><span class="g">建碩</span>會計師事務所</p>
+            <img class="ttl-img" src="img/hero_title_m.png" alt="建碩會計師事務所　建業有伴　碩果可期" width="489" height="360"><p class="nm"><span class="g">建碩</span>會計師事務所</p>
       <h1 class="slg"><span class="l"><span class="g">建</span>業有伴</span><span class="l"><span class="g">碩</span>果可期</span></h1>
       <p>會計師＋記帳士 15 年以上專業團隊，提供工商登記、稅務申報、審計、稅務協談、企業評價、ESG 企業相關顧問諮詢及財務規劃等一條龍服務。</p>
       <div class="acts"><a class="btn bk" href="consult.html?from=專業版">預約諮詢</a><a class="btn ghost" href="#services">服務項目</a></div>

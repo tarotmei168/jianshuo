@@ -339,7 +339,15 @@ box-shadow:0 0 0 3px rgba(212,170,79,.8),0 0 0 8px rgba(212,170,79,.14),0 30px 6
 .qr.qrbig .qt{display:block;font-family:"Noto Serif TC","Noto Serif CJK TC","Songti TC",serif;font-weight:900;color:#0F2340;font-size:26px;font-size:10cqi;line-height:1.15;white-space:nowrap;margin:2px 0 12px}
 .qr.qrbig img{display:block;width:100%;height:auto;margin:0}
 .qr.qrbig .qid{display:block;color:#0F2340;font-weight:700;font-size:21px;font-size:8.2cqi;margin-top:12px;letter-spacing:.02em}
-</style></head>
+</style><style>/* 11/29 手機：建碩字樣用圖片，大字體設定不會把「建碩」縮小 */
+.bimg,.ttl-img{display:none}
+@media (max-width:640px){
+ .bimg{display:block!important;width:min(250px,calc(100vw - 146px))!important;height:auto!important;max-width:none!important}
+ a.brand>span:not(.bx),a.jh-brand>span:not(.jh-bx){display:none!important}
+ .hero .ttl-img{display:block!important;width:min(90vw,440px)!important;height:auto!important;max-width:none!important;margin:0 auto 6px}
+ .hero .nm{display:none!important}
+ .hero h1.slg{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important;margin:0!important}
+}</style></head>
 <body>
 <canvas id="bgfx" aria-hidden="true"></canvas>
 <style>
@@ -388,7 +396,7 @@ header.top.jh .jh-bk,.jh-bk{display:inline-flex;align-items:center;justify-conte
 </style>
 <header class="top jh">
   <div class="jh-in">
-    <a class="jh-brand" href="index.html" aria-label="建碩會計師事務所 首頁"><span class="jh-bx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9.5 12 4l9 5.5"/><path d="M4.5 9.5h15"/><path d="M6.5 12v6M10.5 12v6M13.5 12v6M17.5 12v6"/><path d="M4 20h16"/></svg></span><span><em>建碩</em>會計師事務所</span></a>
+    <a class="jh-brand" href="index.html" aria-label="建碩會計師事務所 首頁"><span class="jh-bx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9.5 12 4l9 5.5"/><path d="M4.5 9.5h15"/><path d="M6.5 12v6M10.5 12v6M13.5 12v6M17.5 12v6"/><path d="M4 20h16"/></svg></span><span><em>建碩</em>會計師事務所</span><img class="bimg" src="img/brand_m.png" alt="建碩會計師事務所" width="196" height="35"></a>
     <button type="button" class="jh-mt" id="jhMt" aria-label="開啟選單" aria-expanded="false"><span></span><span></span><span></span></button>
     <nav class="jh-nav" aria-label="主選單">
       <div class="jh-it"><a href="index.html#about">關於建碩</a></div>
