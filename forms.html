@@ -378,6 +378,13 @@ var K=Math.max(14,Math.round(w/22));for(var k=0;k<K;k++){var s=2+(k%3)*2,yy=h-((
 function loop(){t+=.004;draw();if(on)raf=requestAnimationFrame(loop)}
 fit();draw();addEventListener('resize',function(){fit();draw()});
 if(!reduce&&'IntersectionObserver' in window)new IntersectionObserver(function(e){on=e[0].isIntersecting;cancelAnimationFrame(raf);if(on)loop()}).observe(c)})();</script>
+<style>html{-webkit-text-size-adjust:100%;text-size-adjust:100%}</style>
+<script>/* 11/29：手機開了「大字體」（三星等）或 LINE 內建瀏覽器放大字時，標題與品牌名縮到放得下（先設 100px 量寬度再換算） */
+(function(){function fitTo(el,T,maxPx){if(!el)return;el.style.whiteSpace='nowrap';el.style.fontSize='100px';var w=el.getBoundingClientRect().width;if(!w)return;var px=100*T/w;if(maxPx)px=Math.min(px,maxPx);el.style.fontSize=px.toFixed(2)+'px'}
+function fit(){if(innerWidth>640){document.querySelectorAll('[data-fit]').forEach(function(e){e.style.fontSize='';e.style.whiteSpace=''});return}
+ var b=document.querySelector('.jh-brand .jh-bt')||document.querySelector('.jh-brand > span:last-child');if(b){b.setAttribute('data-fit','1');var m=document.querySelector('.jh-mt,#mt,.jh-menu,button[aria-controls]');fitTo(b,Math.max(120,innerWidth-(m?m.getBoundingClientRect().width:48)-110),16)}
+ var c=document.getElementById('cta-h');if(c){c.setAttribute('data-fit','1');var w=c.parentElement.clientWidth-32;fitTo(c,Math.min(w,360),34)}}
+addEventListener('resize',fit);addEventListener('load',fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);})();</script>
 <script>/* LINE 按鈕：手機直接開 LINE app；電腦改開電腦版 LINE（line://），沒反應就提示用手機掃 QR（2026-11-29） */
 (function(){var ua=navigator.userAgent||'';var mobile=/Android|iPhone|iPad|iPod|Mobile/i.test(ua)||(navigator.maxTouchPoints>1&&/Macintosh/.test(ua));if(mobile)return;
 var tip='沒打開 LINE？請用手機掃頁面上的 QR code，或在 LINE 搜尋 @256ojohr';

@@ -625,11 +625,11 @@ addEventListener('hashchange',fromHash);setTimeout(fromHash,500);
           <div class="pane">
             <div class="qbar"><label for="q-y">查詢年份 ▼</label><select class="dd" id="q-y"><option>2026</option></select><label for="q-m">查詢月份 ▼</label><select class="dd" id="q-m"></select></div>
             
-            <div><div style="font-weight:700;font-size:14px;margin-bottom:6px">智慧提醒中心</div><div class="cards" id="cards"></div><div class="xiao" id="tax"></div></div>
+            <div><div class="cards" id="cards"></div><div class="xiao" id="tax"></div></div>
             <div class="grid-wrap" style="border:0">
               <table class="sum" aria-label="收支狀況"><thead><tr><th>① 收支狀況</th><th>本月</th><th>上月</th><th>較上月</th></tr></thead><tbody id="sum"></tbody></table>
             </div>
-            <div class="charts"><div class="chart"><h4>本年每家客戶賺多少</h4><div id="c-cust"></div></div><div class="chart"><h4>本年各業務收入</h4><div id="c-biz"></div></div></div><div class="charts"><div class="chart"><h4>本月收入來源　前 5 名</h4><div id="c-in"></div></div><div class="chart out"><h4>本月支出去向　前 5 名</h4><div id="c-out"></div></div></div>
+            <div class="charts"><div class="chart"><h4>每家客戶賺多少</h4><div id="c-cust"></div></div><div class="chart"><h4>各業務收入</h4><div id="c-biz"></div></div></div><div class="charts"><div class="chart"><h4>本月收入來源　前 5 名</h4><div id="c-in"></div></div><div class="chart out"><h4>本月支出去向　前 5 名</h4><div id="c-out"></div></div></div>
             <p class="note">紅字小抄只列要注意的錢；寄單據、加保等提醒在 Excel 主畫面給記帳的人看。申報與稅額由建碩處理。</p>
           </div>
         </div>
@@ -851,12 +851,12 @@ addEventListener('hashchange',fromHash);setTimeout(fromHash,500);
     const hires = staff.filter(s => s.m === month);
     let ci = 0; const card = (hot, t, s, i) => `<div class="card c${ci++}${hot ? ' hot' : ''}"><small>${t}</small><strong>${s}</strong><i>${i}</i></div>`;
     $('cards').innerHTML = [
-      card(ar > 0, '① 應收催款', ar ? `NT$ ${fmt(ar)}` : '✓ 無待收', ar ? '別人還欠我' : '本月都收齊了'),
-      card(ap > 0, '② 應付付款', ap ? `NT$ ${fmt(ap)}` : '✓ 無待付', ap ? '我還欠別人' : '本月都付清了'),
-      card(true, '③ 發薪提醒', `${month === 12 ? 1 : month + 1}/10 發薪`, `${month} 月薪資 ${fmt(pay)}`),
-      card(hires.length > 0, '④ 勞健保加退保', hires.length ? `加保 ${hires.length} 件` : '✓ 無待辦', hires.length ? hires.map(s => s.n).join('、') + '・勞保當日、健保 3 日內' : '勞保當日・健保 3 日內'),
-      card(adv > 0, '⑤ 暫收暫付待沖', adv > 0 ? `NT$ ${fmt(adv)}` : '✓ 已沖銷', adv > 0 ? '代墊款還沒收回' : '沒有掛帳'),
-      card(false, '⑥ 固定收支', `${month === 12 ? 1 : month + 1}/1 房租`, '倉庫租金 NT$ 28,000・每月固定'),
+      card(ar > 0, '應收', ar ? `${(ar / 10000).toFixed(1)} 萬` : '✓', ''),
+      card(ap > 0, '應付', ap ? `${(ap / 10000).toFixed(1)} 萬` : '✓', ''),
+      card(true, '發薪', `${month === 12 ? 1 : month + 1}/10`, ''),
+      card(hires.length > 0, '勞健保', hires.length ? `加保 ${hires.length}` : '✓', ''),
+      card(adv > 0, '代墊', adv > 0 ? fmt(adv) : '✓', ''),
+      card(false, '房租', `${month === 12 ? 1 : month + 1}/1`, ''),
     ].join('');
     const base = new Date(2026, month - 1, 1), advDays = Math.max(1, +$('adv').value || 20), isVat = $('vat').selectedIndex === 0;
     const due = TAX.filter(x => x.d >= base && (isVat || !/營業稅/.test(x.t))).sort((a, b) => a.d - b.d);
@@ -870,13 +870,13 @@ addEventListener('hashchange',fromHash);setTimeout(fromHash,500);
     if (advL) notes.push(`● 錢還沒拿回來：${advL}`);
     $('tax').innerHTML = notes.length ? notes.map(t => `<div class="note-r">${t}</div>`).join('') : '<div class="note-ok">✓ 沒有特別要注意的錢</div>';
     const group = (list, extra) => { const g = {}; list.forEach(r => g[r.c] = (g[r.c] || 0) + r.a); if (extra) g['薪資'] = extra; return Object.entries(g).sort((a, b) => b[1] - a[1]).slice(0, 5); };
-    const RAIN = ['#D93025', '#F57C00', '#FBC02D', '#7CB342', '#00897B', '#26C6DA', '#1A73E8', '#5E35B1', '#AB47BC', '#EC407A']; const BIZ = { 平台銷售: '#1A73E8', 官網銷售: '#D93025', 團購訂單: '#34A853', 企業禮盒: '#5E35B1', 運費收入: '#FBC02D', 其他收入: '#8D6E63' }; const bars = (el, arr, colorOf) => { const max = Math.max(1, ...arr.map(x => Math.abs(x[1]))); el.innerHTML = arr.length ? arr.map(([c, v], k) => `<div class="bar"><span>${c}</span><span class="t"><i style="width:0;background:${colorOf ? colorOf(c, k) : RAIN[k % 10]}" data-w="${(Math.max(0, v) / max * 100).toFixed(1)}%"></i></span><span class="v">${fmt(v)}</span></div>`).join('') : '<p class="empty">這個月還沒有資料</p>'; requestAnimationFrame(() => el.querySelectorAll('i').forEach(i => i.style.width = i.dataset.w)); };
+    const RAIN = ['#D93025', '#F57C00', '#FBC02D', '#7CB342', '#00897B', '#26C6DA', '#1A73E8', '#5E35B1', '#AB47BC', '#EC407A']; const BIZ = { 平台銷售: '#1A73E8', 官網銷售: '#D93025', 團購訂單: '#34A853', 企業禮盒: '#5E35B1', 運費收入: '#FBC02D', 其他收入: '#8D6E63' }; const bars = (el, arr, colorOf) => { const max = Math.max(1, ...arr.map(x => Math.abs(x[1]))); el.innerHTML = arr.length ? arr.map(([c, v], k) => `<div class="bar"><span>${c}</span><span class="t"><i style="width:0;background:${colorOf ? colorOf(c, k) : RAIN[k % 10]}" data-w="${(v > 0 ? 22 + 78 * Math.sqrt(v / max) : 0).toFixed(1)}%"></i></span><span class="v">${fmt(v)}</span></div>`).join('') : '<p class="empty">這個月還沒有資料</p>'; requestAnimationFrame(() => el.querySelectorAll('i').forEach(i => i.style.width = i.dataset.w)); };
     bars($('c-in'), group(cur.filter(r => r.k === '收入'))); bars($('c-out'), group(cur.filter(r => r.k === '支出'), pay));
     const ytd = rows.filter(r => r.m <= month), cust = {}, biz = {};
     ytd.forEach(r => { if (r.k === '收入') { cust[r.w] = (cust[r.w] || 0) + r.a; biz[r.c] = (biz[r.c] || 0) + r.a; } });
     ytd.forEach(r => { if (r.k === '支出' && cust[r.w] !== undefined) cust[r.w] -= r.a; });
     bars($('c-cust'), Object.entries(cust).sort((a, b) => b[1] - a[1]).slice(0, 10));
-    bars($('c-biz'), Object.entries(biz).sort((a, b) => b[1] - a[1]), c => BIZ[c] || '#9AA0A6');
+    bars($('c-biz'), Object.entries(biz).sort((a, b) => b[1] - a[1]).slice(0, 5), (c, k) => RAIN[(k + 5) % 10]);
   };
   ['vat', 'adv'].forEach(id => $(id).addEventListener('change', renderBoss));
   /* 寄單據倒數（跟 Excel 一樣）：單據要在單數月 4 日前寄達建碩；寄出期限＝該月 1 日的前一個上班日（跳過六日）；期限前 3 天起倒數 */
@@ -971,7 +971,28 @@ if(!reduce&&'IntersectionObserver' in window)new IntersectionObserver(function(e
 .bar .t{height:14px;border-radius:3px}
 .bar .t i{border-radius:3px}
 @media (max-width:520px){.bar{grid-template-columns:84px 1fr 66px;font-size:12px}}
+
+/* 形象版（11/29）：只留六色卡片＋兩張彩虹橫條 */
+.sheet[aria-label="老闆看帳"] .qbar,.sheet[aria-label="老闆看帳"] .xiao,.sheet[aria-label="老闆看帳"] .grid-wrap,.sheet[aria-label="老闆看帳"] .note,.sheet[aria-label="老闆看帳"] .sh-h .chip{display:none!important}
+.sheet[aria-label="老闆看帳"] .charts+.charts{display:none!important}
+.cards{grid-template-columns:repeat(6,minmax(0,1fr))!important}
+.cards .card{text-align:center;padding:12px 6px!important;border-radius:8px!important}
+.cards .card small{text-decoration:none!important;font-size:13px!important}
+.cards .card strong{font-size:22px!important}
+.cards .card i{display:none!important}
+.sheet[aria-label="老闆看帳"] .bar{grid-template-columns:96px 1fr!important;font-size:14px;margin-bottom:9px}
+.sheet[aria-label="老闆看帳"] .bar .v{display:none}
+.sheet[aria-label="老闆看帳"] .bar .t{height:16px;border-radius:8px;background:transparent}
+.sheet[aria-label="老闆看帳"] .bar .t i{border-radius:8px}
+@media (max-width:620px){.cards{grid-template-columns:repeat(3,minmax(0,1fr))!important}.sheet[aria-label="老闆看帳"] .bar{grid-template-columns:84px 1fr!important}}
 </style>
+<style>html{-webkit-text-size-adjust:100%;text-size-adjust:100%}</style>
+<script>/* 11/29：手機開了「大字體」（三星等）或 LINE 內建瀏覽器放大字時，標題與品牌名縮到放得下（先設 100px 量寬度再換算） */
+(function(){function fitTo(el,T,maxPx){if(!el)return;el.style.whiteSpace='nowrap';el.style.fontSize='100px';var w=el.getBoundingClientRect().width;if(!w)return;var px=100*T/w;if(maxPx)px=Math.min(px,maxPx);el.style.fontSize=px.toFixed(2)+'px'}
+function fit(){if(innerWidth>640){document.querySelectorAll('[data-fit]').forEach(function(e){e.style.fontSize='';e.style.whiteSpace=''});return}
+ var b=document.querySelector('.jh-brand .jh-bt')||document.querySelector('.jh-brand > span:last-child');if(b){b.setAttribute('data-fit','1');var m=document.querySelector('.jh-mt,#mt,.jh-menu,button[aria-controls]');fitTo(b,Math.max(120,innerWidth-(m?m.getBoundingClientRect().width:48)-110),16)}
+ var c=document.getElementById('cta-h');if(c){c.setAttribute('data-fit','1');var w=c.parentElement.clientWidth-32;fitTo(c,Math.min(w,360),34)}}
+addEventListener('resize',fit);addEventListener('load',fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);})();</script>
 <script>/* LINE 按鈕：手機直接開 LINE app；電腦改開電腦版 LINE（line://），沒反應就提示用手機掃 QR（2026-11-29） */
 (function(){var ua=navigator.userAgent||'';var mobile=/Android|iPhone|iPad|iPod|Mobile/i.test(ua)||(navigator.maxTouchPoints>1&&/Macintosh/.test(ua));if(mobile)return;
 var tip='沒打開 LINE？請用手機掃頁面上的 QR code，或在 LINE 搜尋 @256ojohr';
