@@ -957,11 +957,22 @@ fit();draw();addEventListener('resize',function(){fit();draw()});
 if(!reduce&&'IntersectionObserver' in window)new IntersectionObserver(function(e){on=e[0].isIntersecting;cancelAnimationFrame(raf);if(on)loop()}).observe(c)})();</script>
 <style>html{-webkit-text-size-adjust:100%;text-size-adjust:100%}</style>
 <script>/* 11/29：手機開了「大字體」（三星等）或 LINE 內建瀏覽器放大字時，標題與品牌名縮到放得下（先設 100px 量寬度再換算） */
-(function(){function fitTo(el,T,maxPx){if(!el)return;el.style.whiteSpace='nowrap';el.style.fontSize='100px';var w=el.getBoundingClientRect().width;if(!w)return;var px=100*T/w;if(maxPx)px=Math.min(px,maxPx);el.style.fontSize=px.toFixed(2)+'px'}
-function fit(){if(innerWidth>640){document.querySelectorAll('[data-fit]').forEach(function(e){e.style.fontSize='';e.style.whiteSpace=''});return}
- var b=document.querySelector('.jh-brand .jh-bt')||document.querySelector('.jh-brand > span:last-child');if(b){b.setAttribute('data-fit','1');var m=document.querySelector('.jh-mt,#mt,.jh-menu,button[aria-controls]');fitTo(b,Math.max(120,innerWidth-(m?m.getBoundingClientRect().width:48)-110),16)}
+(function(){function shrink(el){var S=function(v){if(!v&&el.dataset.nfs)v=el.dataset.nfs;if(v)el.style.setProperty('font-size',v,'important');else el.style.removeProperty('font-size')};el.style.setProperty('white-space','nowrap','important');S('');var cs=getComputedStyle(el),av=el.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);if(av<=0)return;var r=document.createRange();r.selectNodeContents(el);if(r.getBoundingClientRect().width<=av&&el.scrollWidth<=el.clientWidth+1)return;S('100px');r.selectNodeContents(el);var tw=r.getBoundingClientRect().width;if(tw)S((100*av*0.96/tw).toFixed(2)+'px');for(var k=0;k<3&&el.scrollWidth>el.clientWidth+1;k++)S((parseFloat(el.style.fontSize)*0.92).toFixed(2)+'px')}
+var BTN='.hero .acts .btn,.mcta a,.mn-cta a,.cta-acts a,.jh-mcta a,.jh-cta a';function fitTo(el,T,maxPx){if(!el)return;el.style.whiteSpace='nowrap';el.style.fontSize='100px';var w=el.getBoundingClientRect().width;if(!w)return;var px=100*T/w;if(maxPx)px=Math.min(px,maxPx);el.style.fontSize=px.toFixed(2)+'px'}
+function fit(){if(innerWidth>640){document.querySelectorAll('[data-fit],'+BTN).forEach(function(e){e.style.removeProperty('font-size');e.style.removeProperty('white-space')});return}
+ document.querySelectorAll(BTN).forEach(shrink);
+ var b=document.querySelector('.jh-brand .jh-bt')||document.querySelector('.jh-brand > span:last-child');if(b){b.setAttribute('data-fit','1');var m=document.querySelector('.jh-mt,#mt,.jh-menu,button[aria-controls]');fitTo(b,Math.max(120,innerWidth-(m?m.getBoundingClientRect().width:48)-130),16)}
  var c=document.getElementById('cta-h');if(c){c.setAttribute('data-fit','1');var w=c.parentElement.clientWidth-32;fitTo(c,Math.min(w,360),34)}}
 addEventListener('resize',fit);addEventListener('load',fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);})();</script>
+<script>/* 11/29：手機開「大字體」（三星等）時，網頁所有字一起等比例縮回（最多保留放大 1.15 倍），
+   讓手機版跟電腦版一樣有大小層次，選單、按鈕也不會被撐爆。只在手機寬度執行。 */
+(function(){function norm(){if(innerWidth>640||document.documentElement.dataset.nz)return;
+ var t=document.createElement('span');t.textContent='國國國國國國國國國國';t.style.cssText='position:absolute;left:-9999px;top:0;visibility:hidden;font-size:10px;line-height:1;white-space:nowrap;letter-spacing:0;font-family:sans-serif';document.body.appendChild(t);
+ var z=t.getBoundingClientRect().width/100,cz=parseFloat(getComputedStyle(t).fontSize)/10;t.remove();
+ document.documentElement.dataset.nz=z.toFixed(2);if(!(z>1.15))return;var f=1.15/z,els=[].slice.call(document.body.querySelectorAll('*')),v=els.map(function(e){return parseFloat(getComputedStyle(e).fontSize)});
+ els.forEach(function(e,i){if(!v[i]||/^(SCRIPT|STYLE|svg|path|SVG|CANVAS|IMG)$/i.test(e.tagName))return;var px=(v[i]/cz*f).toFixed(2)+'px';e.dataset.nfs=px;e.style.setProperty('font-size',px,'important')});
+ dispatchEvent(new Event('resize'))}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',norm);else norm();addEventListener('load',norm);})();</script>
 <script>/* LINE 按鈕：手機直接開 LINE app；電腦改開電腦版 LINE（line://），沒反應就提示用手機掃 QR（2026-11-29） */
 (function(){var ua=navigator.userAgent||'';var mobile=/Android|iPhone|iPad|iPod|Mobile/i.test(ua)||(navigator.maxTouchPoints>1&&/Macintosh/.test(ua));if(mobile)return;
 var tip='沒打開 LINE？請用手機掃頁面上的 QR code，或在 LINE 搜尋 @256ojohr';
