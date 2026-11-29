@@ -734,38 +734,32 @@ addEventListener('resize',fit);addEventListener('load',fit);if(document.fonts&&d
       <p class="ld">記帳報稅交給建碩，我們也教您用 Excel 帳本，自己看懂公司的帳。</p>
       <div class="feat">
         <div><p><b>一筆錢，一列搞定</b><span>選收入或支出，分類與客戶自動跳出來選。</span></p></div>
-        <div><p><b>表格自己教你填</b><span>每頁都有說明列；金色格子自己填、漏填會亮<b class="due">淡紅色</b>。</span></p></div>
+        <div><p><b>表格自己教你填</b><span>每頁都有說明列；藍色格子自己填、漏填會亮<b class="due">淡紅色</b>。</span></p></div>
         <div><p><b>新人到職，提醒加保</b><span>登進人事主檔，提醒勞保當日、健保 3 日內加保。</span></p></div>
         <div><p><b>申報日快到了，提早提醒</b><span>營業稅、扣繳、營所稅申報前，提醒先把單據準備好。</span></p></div>
       </div>
       <a class="btn navy" href="ledger.html" style="margin-top:28px">看「建碩記帳 Excel」互動示範 →</a>
     </div>
-    <figure class="board" aria-label="建碩記帳示意畫面">
-      <div class="board-h"><b>建碩記帳 Excel</b><span>示範：金好賣網拍有限公司（虛構）・2026 年 11 月</span></div>
-      <div class="board-b">
-        <div class="alerts">
-          <div class="alert"><small>應收催款</small><strong>✓ 無逾期</strong></div>
-          <div class="alert hot"><small>發薪提醒</small><strong>11/10 發薪</strong></div>
-          <div class="alert hot"><small>勞健保加退保</small><strong>加保 1 件</strong><i>新人錢多多・勞保當日</i></div>
-        </div>
-        <div class="charts">
-          <div class="bars" id="bars">
-            <div class="bar"><span>商品銷售</span><span class="t"><i style="--w:100%"></i></span><span class="v">400,000</span></div>
-            <div class="bar"><span>團購訂單</span><span class="t"><i style="--w:12%"></i></span><span class="v">48,000</span></div>
-            <div class="bar"><span>運費收入</span><span class="t"><i style="--w:3%"></i></span><span class="v">12,600</span></div>
-            <div class="bar g"><span>薪資</span><span class="t"><i style="--w:42%"></i></span><span class="v">167,500</span></div>
-            <div class="bar g"><span>進貨成本</span><span class="t"><i style="--w:38%"></i></span><span class="v">152,000</span></div>
-          </div>
-          <svg class="donut" viewBox="0 0 120 120" role="img" aria-label="本年收款進度 82%">
-            <circle cx="60" cy="60" r="44" fill="none" stroke="#F3F0E8" stroke-width="16"/>
-            <circle id="dn" cx="60" cy="60" r="44" fill="none" stroke="#0F2340" stroke-width="16" stroke-dasharray="226.7 276.5" transform="rotate(-90 60 60)"/>
-            <text x="60" y="58" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="22" font-weight="700" fill="#0F2340">82%</text>
-            <text x="60" y="76" text-anchor="middle" font-family="Noto Sans TC, sans-serif" font-size="10" fill="#4A5568">本年已收款</text>
-          </svg>
-        </div>
-      </div>
-      <figcaption class="board-f">畫面為示意，數字為範例資料<span class="wip">（建置中）</span></figcaption>
-    </figure>
+    <figure class="rb-board" id="rbBoard" aria-label="建碩記帳 Excel 老闆看帳示意畫面"><div class="rb-h"><b>老闆看帳｜金好賣網拍有限公司</b><small>示範公司與人名皆為虛構・2026 年 11 月</small></div><div class="rb-b"><div class="rb-cards"><div style="background:#FAD2CF"><small style="color:#B31412">應收</small><strong style="color:#B31412">33.4 萬</strong></div><div style="background:#FEEFC3"><small style="color:#8A4B00">應付</small><strong style="color:#8A4B00">✓</strong></div><div style="background:#D2E3FC"><small style="color:#1557B0">發薪</small><strong style="color:#1557B0">12/10</strong></div><div style="background:#CEEAD6"><small style="color:#0D652D">勞健保</small><strong style="color:#0D652D">✓</strong></div><div style="background:#E9D7FD"><small style="color:#4527A0">代墊</small><strong style="color:#4527A0">1,200</strong></div><div style="background:#B2EBF2"><small style="color:#00695C">房租</small><strong style="color:#00695C">12/1</strong></div></div><div class="rb-charts"><div class="rb-chart"><h4>每家客戶賺多少</h4><div class="rb-bar"><span>好物平台撥款</span><span class="rb-t"><i style="background:#D93025" data-w="100%"></i></span></div><div class="rb-bar"><span>樂購平台撥款</span><span class="rb-t"><i style="background:#F57C00" data-w="59.9%"></i></span></div><div class="rb-bar"><span>官網金流撥款</span><span class="rb-t"><i style="background:#FBC02D" data-w="52.5%"></i></span></div><div class="rb-bar"><span>林阿姨團購</span><span class="rb-t"><i style="background:#7CB342" data-w="44.6%"></i></span></div><div class="rb-bar"><span>福氣科技</span><span class="rb-t"><i style="background:#00897B" data-w="43.5%"></i></span></div></div><div class="rb-chart"><h4>各業務收入</h4><div class="rb-bar"><span>平台銷售</span><span class="rb-t"><i style="background:#26C6DA" data-w="100%"></i></span></div><div class="rb-bar"><span>官網銷售</span><span class="rb-t"><i style="background:#1A73E8" data-w="47.7%"></i></span></div><div class="rb-bar"><span>團購訂單</span><span class="rb-t"><i style="background:#5E35B1" data-w="41.8%"></i></span></div><div class="rb-bar"><span>企業禮盒</span><span class="rb-t"><i style="background:#AB47BC" data-w="40.8%"></i></span></div><div class="rb-bar"><span>運費收入</span><span class="rb-t"><i style="background:#EC407A" data-w="29%"></i></span></div></div></div></div><figcaption class="rb-f">畫面為示意，數字為範例資料</figcaption></figure><style>/* 11/29 首頁記帳示範改彩虹形象版（跟 ledger.html 老闆看帳一致） */
+.rb-board{margin:0;background:#fff;border:1px solid #E3DED3;border-radius:10px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(15,35,64,.35);min-width:0}
+.rb-h{background:#34A853;color:#fff;padding:14px 20px;border-bottom:4px solid #188038;display:flex;flex-direction:column;gap:2px}
+.rb-h b{font-size:17px}.rb-h small{font-size:13px;opacity:.92}
+.rb-b{padding:18px;display:grid;gap:14px}
+.rb-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.rb-cards div{border-radius:8px;padding:12px 6px;text-align:center;min-width:0}
+.rb-cards small{display:block;font-size:13px;font-weight:700}.rb-cards strong{display:block;white-space:nowrap;font-size:clamp(15px,4.6vw,21px);line-height:1.3;font-family:"Space Grotesk","Noto Sans TC",sans-serif}
+.rb-charts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.rb-chart{border:1px solid #DADCE0;border-radius:8px;padding:12px;min-width:0}
+.rb-chart h4{margin:0 0 10px;font-size:14px;text-align:center;color:#188038}
+.rb-bar{display:grid;grid-template-columns:86px 1fr;gap:8px;align-items:center;font-size:13.5px;color:#202124;margin-bottom:9px}
+.rb-bar span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rb-t{height:15px}.rb-t i{display:block;height:100%;width:0;border-radius:8px;transition:width .8s cubic-bezier(.2,.7,.2,1)}
+.rb-f{font-size:12.5px;color:#5F6368;text-align:center;padding:0 18px 14px}
+.ledger .feat div:nth-child(1)::before{background:#1A73E8}.ledger .feat div:nth-child(2)::before{background:#34A853}.ledger .feat div:nth-child(3)::before{background:#FBBC05}.ledger .feat div:nth-child(4)::before{background:#EA4335}
+.ledger .feat div::before{border-radius:50%}
+@media (min-width:1000px){.rb-cards{grid-template-columns:repeat(6,minmax(0,1fr))}.rb-cards strong{font-size:19px}}
+@media (max-width:560px){.rb-charts{grid-template-columns:1fr}.rb-b{padding:12px}}
+</style><script>(()=>{const b=document.getElementById('rbBoard');if(!b)return;const go=()=>b.querySelectorAll('.rb-t i').forEach((i,k)=>setTimeout(()=>i.style.width=i.dataset.w,k*70));if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion:reduce)').matches)return go();const o=new IntersectionObserver(e=>{if(e[0].isIntersecting){o.disconnect();go()}},{threshold:.3});o.observe(b)})();</script>
   </div>
 </section>
 
